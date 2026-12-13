@@ -9,7 +9,7 @@ export default class NoGlobalHeader extends Component {
         aria-label="Nintendo-Online.de Startseite"
       >
         <span class="no-global-header-logo" aria-hidden="true"></span>
-        <span class="no-global-header-title">Nintendo-Online.de</span>
+        <span class="no-global-header-title">Nintendo-Online<span class="no-global-header-domain">.de</span></span>
       </a>
 
       <nav class="no-global-header-nav" aria-label="Nintendo-Online Navigation">

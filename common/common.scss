@@ -31,8 +31,69 @@
 
 .d-header {
   height: 4.5rem;
-  background: var(--no-header-background);
   color: var(--no-header-foreground);
+  isolation: isolate;
+  background: transparent;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 8%);
+
+  // The sticky .d-header-wrap positions this layer. Filtering .d-header
+  // itself would change the containing block for fixed Discourse menus.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--no-header-background);
+    background: color-mix(in srgb, var(--no-header-background) 88%, transparent);
+
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      background: color-mix(in srgb, var(--no-header-background) 74%, transparent);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      background: var(--no-header-background);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+}
+
+.d-header .header-sidebar-toggle button .d-icon,
+.d-header .d-header-icons .icon .d-icon {
+  color: var(--no-header-foreground);
+}
+
+// Keep the native sign-in label accessible while making space for the wordmark.
+.d-header .panel .login-button {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  color: var(--no-header-yellow);
+
+  .d-icon {
+    margin: 0;
+    color: inherit;
+    font-size: 1.25rem;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--no-header-foreground);
+    outline-offset: -2px;
+    border-radius: 50%;
+  }
+
+  .d-button-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }
 
 .d-header .home-logo-wrapper-outlet {
@@ -115,13 +176,12 @@
   flex: 0 0 auto;
   align-items: center;
   gap: 1rem;
-  margin-left: 5.75rem;
-  overflow: hidden;
+  margin-left: auto;
   font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 1.125rem;
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0.12em;
-  line-height: 1.25rem;
+  line-height: 1;
   text-transform: uppercase;
 }
 
@@ -150,6 +210,37 @@
 .no-global-header-nav a.no-global-header-nav-current,
 .no-global-header-nav a.no-global-header-nav-current:visited {
   color: var(--no-header-yellow);
+}
+
+@media (max-width: 767px) {
+  .d-header {
+    height: 3.5rem;
+  }
+
+  .d-header .contents:not(:has(.extra-info-wrapper)) .no-global-header {
+    flex: 1 1 0;
+    container-type: inline-size;
+  }
+
+  .no-global-header-logo {
+    height: 1.375rem;
+  }
+
+  .no-global-header-domain {
+    display: none;
+  }
+
+  @container (width < 10rem) {
+    .no-global-header-title {
+      display: none;
+    }
+  }
+
+  @container (width >= 10rem) {
+    .no-global-header-title {
+      font-size: clamp(0.875rem, calc((100cqw - 3rem) / 8.3), 1.375rem);
+    }
+  }
 }
 
 // When a topic is scrolled, Discourse shows the topic title in the header

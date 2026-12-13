@@ -23,9 +23,11 @@ Das Forum ist als aktueller Bereich gelb markiert. Das Logo liegt als lokales Th
 
 ## Fonts und Dark Mode
 
-Die Component bündelt dieselben DM-Sans- und DM-Mono-Webfonts wie Nintendo-Online als lokale Theme-Assets (`assets/dm-sans-*.woff2`, `assets/dm-mono-*.woff2`). Damit stimmen Font-Familien und Gewichte des Brandings (`DM Sans`, 900) sowie der Navigation (`DM Mono`, 500) mit der Hauptseite überein — ohne externe Abhängigkeit und ohne CORS-Einschränkungen.
+Die Component bündelt dieselben DM-Sans- und DM-Mono-Webfonts wie Nintendo-Online als lokale Theme-Assets (`assets/dm-sans-*.woff2`, `assets/dm-mono-*.woff2`). Damit stimmen Font-Familien und Gewichte des Brandings (`DM Sans`, 900) sowie der Navigation (`DM Mono`, 400) mit der Hauptseite überein — ohne externe Abhängigkeit und ohne CORS-Einschränkungen.
 
 Im hellen Modus folgen Header und Schrift der Vorlage mit Weiß und `#454545`; im Dark Mode nutzen sie `hsl(0 0% 13.3%)` und `hsl(210 40% 98%)`. Umgesetzt wird das über `light-dark(...)`, das dem von Discourse gesetzten `color-scheme` folgt – nicht der Browser-Präferenz `prefers-color-scheme`. Die Akzentfarbe bleibt `#FFC805`.
+
+Die transparente Fläche hinter dem Header übernimmt die Glasoptik der Hauptseite mit 16 px Weichzeichnung und 74 % Deckkraft. Ohne Weichzeichnung steigt die Deckkraft auf 88 %, bei aktivierter Einstellung für reduzierte Transparenz auf 100 %. Der native Anmeldebutton zeigt das Benutzersymbol und behält seinen zugänglichen Namen.
 
 ## Mobiles Verhalten
 
@@ -41,7 +43,7 @@ Bei Instanzen, die die Sidebar komplett deaktiviert haben und ausschließlich da
 - `api.addSidebarSection(...)`: ergänzt die eigene Sidebar-Gruppierung „Nintendo-Online“ mit Links zu den globalen Zielen.
 - `api.renderInOutlet("sidebar-footer-actions", NoCookieSettings)`: ergänzt bei aktivem Nintendo-GAM-Netzwerk den Button „Cookie-Einstellungen“. Er öffnet Googles vorhandene CMP über `CONSENT_API_READY` und `showRevocationMessage()`, mit Lade- und Fehlerzustand. Auf Seiten ohne Anzeigen kann der Klick GPT mit Googles dokumentiertem `network-code`-Parameter für die CMP laden, ohne selbst Anzeigenplätze anzulegen, Anzeigen anzufordern oder die GPT-Dienste und Ladeeinstellungen zu verändern. Die Werbeauslieferung bleibt beim offiziellen Discourse Advertising Plugin.
 
-Der Core-Logo-Bereich wird per CSS ausgeblendet; die nativen Header-Icons und -Menüs werden nicht verändert. Das umfasst Suche, Benachrichtigungen, Chat, Login, Avatar und Staff-/Admin-Funktionen.
+Der Core-Logo-Bereich wird per CSS ausgeblendet; die nativen Bedienelemente und Menüs behalten ihre Funktionen. Das umfasst Suche, Benachrichtigungen, Chat, Login, Avatar und Staff-/Admin-Funktionen.
 
 Der Cookie-Button wartet beim Erststart auf die tatsächlich verfügbare GoogleFC-API, bevor er den einmaligen Aufruf einreiht. Bereits vorhandene GPT-Skripte werden wiederverwendet; nach spätestens 20 Sekunden erscheint bei ausbleibender Bereitschaft ein erneuter Versuch. Timer werden beim Verlassen der Seite entfernt.
 
@@ -49,7 +51,7 @@ Die gezielten Methodentests laufen mit Node 24 über `node --test tests/cookie-s
 
 ## Bekannte Einschränkungen
 
-- Die Header-Höhe beträgt `72px` (4.5rem).
+- Der Header bleibt beim Scrollen gleich hoch. Unter 768 px beträgt die Höhe 3,5 rem (56 px), darüber 4,5 rem (72 px). Auf schmalen Bildschirmen entfällt die Domainendung. Bei weniger als 10 rem Platz für die Marke bleibt nur das verlinkte Logo sichtbar.
 - Beim Scrollen innerhalb eines Themas zeigt Discourse den Topic-Titel im Header. Damit dieser Platz bekommt, blendet die Component in diesem Zustand den Brand-Text und die Navigation aus — nur das Logo bleibt sichtbar. Oben im Thema (nicht gescrollt) sind Brand und Navigation wie gewohnt sichtbar.
 - Auf extrem schmalen Desktop-Ansichten oder bei starkem Browser-Zoom kann der Core den Topic-Titel gegenüber dem Branding priorisieren. Die Header-Controls bleiben dabei nutzbar.
 
