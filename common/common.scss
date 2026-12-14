@@ -61,6 +61,11 @@
   }
 }
 
+// Server-rendered pages lack the sticky .d-header-wrap that bounds the glass layer.
+body.no-ember .d-header {
+  position: relative;
+}
+
 .d-header .header-sidebar-toggle button .d-icon,
 .d-header .d-header-icons .icon .d-icon {
   color: var(--no-header-foreground);
